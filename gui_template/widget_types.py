@@ -3,6 +3,10 @@ import tkinter.ttk as ttk
 import tkinter_help as tkh
 
 def go():
+    """List of many widget types and examples of how to use them
+    """
+
+
     #creates the WINDOW
     WINDOW = tk.Tk()
 
