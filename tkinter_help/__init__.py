@@ -18,6 +18,17 @@ for filename in os.listdir(current_directory):
         globals().update({n: getattr(module, n) for n in module.__all__} if hasattr(module, '__all__') else {k: v for k, v in module.__dict__.items() if not k.startswith('_')})"""
 
 def save_data(widget_list, data):
+    """Will take the widgets in widget_list, and save it's data to the data dictionary
+
+    Args:
+        widget_list (list): dim1 = each line, dim2 = each widget. Each widget has attributes
+            - "name" = name of that variable. The key's name in the data dictionary.
+            - "widget" = the widget object
+        data (dictionary): a dictionary that the data from the widgets should be inserted into
+
+    Returns:
+        dictionary: a dictionary that holds all data from imported data variable, and the widget_list widgets
+    """
     
     for row in widget_list:
         for widget in row:
@@ -33,11 +44,14 @@ def save_data(widget_list, data):
             
     return data
 
+
 def place_widgets(WINDOW, widget_list):
-    """Places all of the widgets in inputted list
+    """Places all of the widgets in widget_list onto the frame. Will raise an exception if the widget_list syntax is wrong
 
     Args:
-        widget_list (list, 2d): a list of rows, that hold widgets in each one. Widgets are dictionaries with info about them and how they should be places.
+        widget_list (list): dim1 = each line, dim2 = each widget. Each widget has attributes.
+            - "widget": the widget object
+            - "rowspan"/"columnspan": the number of columns that widget will take up.
     """
 
     #detects erors
@@ -63,8 +77,35 @@ def place_widgets(WINDOW, widget_list):
     else:
         raise Exception("Widget List var must be a list")
 
+    #places widgets
+    for row_index,row in enumerate(widget_list):
+        for column_index,widget in enumerate(row):
+            rowspan = 1
+            columnspan = 1
+            if "rowspan" in widget.keys():
+                rowspan = widget["rowspan"]
+            if "columnspan" in widget.keys():
+                columnspan =  widget["columnspan"]
+
+            widget["widget"].grid(column=column_index, row=row_index, sticky=tk.W, pady=2, rowspan=rowspan, columnspan=columnspan)
+    
+    #makes it kinda swoopy
+    col_count, row_count = WINDOW.grid_size()
+    
+    for col in range(col_count):
+        WINDOW.columnconfigure(col, weight=30)
+    
+    #for row in range(row_count):
+        #WINDOW.rowconfigure(row, weight=1)
+
+
 def destroy(widget_list):
-    """Gets rid of every widget in the start section"""
+    """Will delete every widget in the widget list
+    
+    Args:
+        widget_list (list): dim1 = each line, dim2 = each widget. Each widget has attributes.
+            - "widget": the widget object 
+    """
 
     for row in widget_list:
         for widget in row:
