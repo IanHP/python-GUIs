@@ -41,17 +41,17 @@ def gui_start(WINDOW, data):
     )
     widget_list.append([{"widget":title,"columnspan":5}])
     
+    ##file location
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="File Path: ")
+    entry = ttk.Entry(WINDOW, text = 'file_path', width=40)
+    
+    widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"file_path"}])   
+    
     ##coords insert
     label = ttk.Label(WINDOW, anchor=tk.CENTER, text="coords: ")
     entry = ttk.Entry(WINDOW, text = 'coords')
     
     widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"coords"}])
-
-    ##file location
-    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="File Path: ")
-    entry = ttk.Entry(WINDOW, text = 'file_path')
-    
-    widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"file_path"}])   
 
     #line
     line = ttk.Label(
