@@ -19,6 +19,7 @@ if __name__ == '__main__':
     #main vars
     data = {} #holds all of the outputs from widgets in a dictionary
     data["folder_type"] = "playlist"
+    data["extra_info"] = 0
 
     #initial GUI
     gui_start(WINDOW, data)
