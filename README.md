@@ -24,7 +24,7 @@ Bunch of generators to help with MC code.
  - Generator for a file that are the same exact code lines repeated but with different numbers
  - Generator for many different files that are all the same but with different numbers
  - Have it so OG numbers preset for numbering also includes original album. This means the order is artist (alphabet) -> album (alphabet) -> song number (#).
-
+ - Figure out how to do images!!!
 
 ### Bugs
 Mini MC Gens
