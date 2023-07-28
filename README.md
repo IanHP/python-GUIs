@@ -15,6 +15,8 @@ Will automatically create a backup on the external HD
 
 ### Playlist generator - complete (bugs)
 Will turn a folder of songs into an album using the file attribute data
+ - if two songs with the same name it breaks
+ - Add 'advanced' so you can chose what to do for every setting
 
 ### Mini MC Gens - complete (bugs)
 Bunch of generators to help with MC code. 

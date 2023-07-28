@@ -49,7 +49,7 @@ def program_playlist(folder_path, playlist_name):
             for song in song_list[1:]:
                 if song["number"] == number:
                     ordered_song_list.append(song)
-                    break
+                    
         
         #sets new number and playlist name for each song
         for song in ordered_song_list:
@@ -66,7 +66,8 @@ def program_playlist(folder_path, playlist_name):
             file_path = song["file_path"]
             file_path_list = file_path.split("\\")
             file_ending = file_path_list[-1].split(".")[-1]
-            file_path_list[-1] = f'{song_data["title"]}.{file_ending}'
+            song_title = str(song_data["title"]).replace("<","_").replace(">","_").replace(":","_").replace("\"","_").replace("/","_").replace("\\","_").replace("|","_").replace("?","_").replace("*","_")
+            file_path_list[-1] = f'{song_title}.{file_ending}'
             new_file_path = '\\'.join(file_path_list)
             os.rename(file_path, new_file_path)
 
