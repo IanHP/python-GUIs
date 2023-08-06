@@ -22,17 +22,27 @@ def switch_alb_play(WINDOW, widget_list, data):
     #save all of the data
     data = tkh.save_data(widget_list, data)
 
+    #load data based on album / playlist
+    if data["preset"] == "playlist":
+        data["number"] = "Alphabetical"
+        data["album"] = "Input"
+        data["artist"] = "None"
+        data["track_name"] = "None"
+        data["file_name"] = "None"
+    elif data["preset"] == "album":
+        data["number"] = "File Name"
+        data["album"] = "Input"
+        data["artist"] = "Input"
+        data["track_name"] = "File Name"
+        data["file_name"] = "Number + Name"    
+
     #reset this page
     tkh.destroy(widget_list)
 
     #setup next page
     gui_start(WINDOW, data)
 
-def switch_info(WINDOW, widget_list, data):
-
-    data["extra_info"] = data["extra_info"] + 1
-    if data["extra_info"] >= 2: data["extra_info"] = 0
-
+def update_page(WINDOW, widget_list, data):
     #save all of the data
     data = tkh.save_data(widget_list, data)
 
@@ -40,7 +50,7 @@ def switch_info(WINDOW, widget_list, data):
     tkh.destroy(widget_list)
 
     #setup next page
-    gui_start(WINDOW, data)
+    gui_start(WINDOW, data)   
 
 ## LIST OF FUNCTIONS USED IN THIS GUI ##
 
@@ -72,47 +82,36 @@ def gui_start(WINDOW, data):
     label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*can include \" & should NOT end with a \\")
     widget_list.append([{"widget":label,"columnspan":3}])    
 
-  
-    #get name of playlist
-    if data["folder_type"] == "playlist":
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Playlist Name: ")
-    else:
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Album Name: ")        
-    entry = ttk.Entry(WINDOW, text = 'playlist')
-    widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"playlist_name"}]) 
-
-    #artist name
-    if data["folder_type"] == "album":
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Artist Name: ")
-        entry = ttk.Entry(WINDOW, text = 'artist')
-        widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"artist"}])     
-    
+    ## presets
     #line
     line = ttk.Label(
         WINDOW,
         anchor=tk.E,
         text="-------------------------------------"
     )
-    widget_list.append([{"widget":line,"columnspan":50}]) 
+    widget_list.append([{"widget":line,"columnspan":5}])
+
+
+    title = ttk.Label(
+        WINDOW,
+        anchor=tk.E,
+        text="Presets: ",
+        font=("Helvetica","12","bold")
+    )
+    widget_list.append([{"widget":title,"columnspan":5}])
     
-    ##creating album or playlist
-    button_var = tk.StringVar(WINDOW, data["folder_type"])
+    button_var = tk.StringVar(WINDOW, data["preset"])
     var1["test"] = button_var
     
     #Creates a playlist
     button1 = ttk.Radiobutton(text="Create a playlist: ", variable = button_var, value = "playlist", command=lambda:switch_alb_play(WINDOW, widget_list, data))
-    widget_list.append([{"widget":button1,"name":"folder_type","button_var":button_var}])
-    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*Will create a playlist of songs from different albums. Songs must be already have metadata.")
-    widget_list.append([{"widget":label,"columnspan":90}]) 
+    widget_list.append([{"widget":button1,"name":"preset","button_var":button_var}])
 
     #Creates an album
     button1 = ttk.Radiobutton(text="Create an album: ", variable = button_var, value = "album", command=lambda:switch_alb_play(WINDOW, widget_list, data))
-    widget_list.append([{"widget":button1,"name":"folder_type","button_var":button_var}])
-    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*Will create an album from songs without metadata. Song name must have '[number] [title]' format.")
-    widget_list.append([{"widget":label,"columnspan":90}])  
-    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*Ex: 26 Dead Ringer")
-    widget_list.append([{"widget":label,"columnspan":90}])  
-    
+    widget_list.append([{"widget":button1,"name":"preset","button_var":button_var}])
+
+    ## Each specific thing
     #line
     line = ttk.Label(
         WINDOW,
@@ -120,36 +119,92 @@ def gui_start(WINDOW, data):
         text="-------------------------------------"
     )
     widget_list.append([{"widget":line,"columnspan":50}]) 
+    
+    title = ttk.Label(
+        WINDOW,
+        anchor=tk.E,
+        text="Each Value: ",
+        font=("Helvetica","12","bold")
+    )
+    widget_list.append([{"widget":title,"columnspan":5}])
 
-    ##extra info
-    #asd
-    if data["folder_type"] == "album" and data["extra_info"] == 1:
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text=" - Song Name: the original name")
-        widget_list.append([{"widget":label,"columnspan":90}]) 
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text=" - Song Number: number in song name")
-        widget_list.append([{"widget":label,"columnspan":90}])     
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text=" - Title: name in song name")
-        widget_list.append([{"widget":label,"columnspan":90}])  
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text=" - Artists: input artist")
-        widget_list.append([{"widget":label,"columnspan":90}])  
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text=" - Album: input name")
-        widget_list.append([{"widget":label,"columnspan":90}]) 
-    if data["folder_type"] == "playlist" and data["extra_info"] == 1:
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text=" - Song Name: will be based off title metadata")
-        widget_list.append([{"widget":label,"columnspan":90}]) 
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text=" - Song Number: artist alphabetical order, then OG number metadata")
-        widget_list.append([{"widget":label,"columnspan":90}])     
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text=" - Title: unchanged")
-        widget_list.append([{"widget":label,"columnspan":90}])  
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text=" - Artists: unchanged")
-        widget_list.append([{"widget":label,"columnspan":90}])  
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text=" - Album: input name")
-        widget_list.append([{"widget":label,"columnspan":90}])  
+    #Track Number
+    title = ttk.Label(WINDOW, anchor=tk.E, text="Track Number: ")
+    combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
+    combo['values'] = ("None","Random","Alphabetical","File Name")
+    combo.set(data["number"])
+    widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"number"}])
     
-    #button
-    button = ttk.Button(WINDOW, text="Toggle Info", command=lambda:switch_info(WINDOW, widget_list, data))
+    #Album
+    title = ttk.Label(WINDOW, anchor=tk.E, text="Album: ")
+    combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
+    combo['values'] = ("None","Input")
+    combo.set(data["album"])
+    widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"album"}])
+
+    #Artist
+    title = ttk.Label(WINDOW, anchor=tk.E, text="Artist: ")
+    combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
+    combo['values'] = ("None","Input")
+    combo.set(data["artist"])
+    widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"artist"}])
+
+    #Track Name
+    title = ttk.Label(WINDOW, anchor=tk.E, text="Name (metadata): ")
+    combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
+    combo['values'] = ("None","File Name")
+    combo.set(data["track_name"])
+    widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"track_name"}])
+
+    #File Name
+    title = ttk.Label(WINDOW, anchor=tk.E, text="File Name: ")
+    combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
+    combo['values'] = ("None","Number + Name")
+    combo.set(data["file_name"])
+    widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"file_name"}])
+
+    #update button
+    button = ttk.Button(WINDOW, text="Update", command=lambda:update_page(WINDOW, widget_list, data))
     widget_list.append([{"widget":button,"columnspan":1}]) 
+
+    ## Get Data
+    #line
+    if data["album"] != "None" or data["artist"] != "None" or (data["number"] == "File Name" or data["track_name"] == "File Name"):
+        line = ttk.Label(
+            WINDOW,
+            anchor=tk.E,
+            text="-------------------------------------"
+        )
+        widget_list.append([{"widget":line,"columnspan":50}]) 
+
+        title = ttk.Label(
+            WINDOW,
+            anchor=tk.E,
+            text="Inputted Values: ",
+            font=("Helvetica","12","bold")
+        )
+        widget_list.append([{"widget":title,"columnspan":5}])
     
+    #Album
+    if data["album"] != "None":
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Album Name: ")
+        entry = ttk.Entry(WINDOW, text = 'input_album')
+        widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"input_album"}]) 
+
+    #Artist
+    if data["artist"] != "None":
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Artist Name: ")
+        entry = ttk.Entry(WINDOW, text = 'input_artist')
+        widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"input_artist"}])     
+    
+    #What each song's file name should be
+    if data["number"] == "File Name" or data["track_name"] == "File Name":
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*Song file names must have '[number] [title]' format.")
+        widget_list.append([{"widget":label,"columnspan":90}])  
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*Ex: '26 Dead Ringer'")
+        widget_list.append([{"widget":label,"columnspan":90}])  
+
+    ## Buttons
     #line
     line = ttk.Label(
         WINDOW,

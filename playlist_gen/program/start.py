@@ -3,8 +3,7 @@ import tkinter_help as tkh
 from gui.generation import * 
 from gui.end import *
 
-from program.playlist import *
-from program.album import *
+from program.genalph import *
 
 def program_start(WINDOW, data):
     """Once all the data has be inserted, this is the code that runs off
@@ -24,18 +23,29 @@ def program_start(WINDOW, data):
     #actual code here. Use info stored in data 
     folder_path = data["folder_path"]
     folder_path = folder_path.replace('"', "")
-    playlist_name = data["playlist_name"]
-    folder_type = data["folder_type"]
+    
+    number = data["number"]
+    album = data["album"]
+    artist = data["artist"]
+    track_name = data["track_name"]
+    file_name = data["file_name"]
 
-    if "artist" in data.keys():
-        artist = data["artist"]
+    if "input_artist" in data.keys():
+        input_artist = data["input_artist"]
+    else:
+        input_artist = ""
+    
+    if "input_album" in data.keys():
+        input_album = data["input_album"]
+    else:
+        input_album = ""
 
 
     #create an album
-    if folder_type == "playlist":
-        program_playlist(folder_path, playlist_name)
-    elif folder_type == "album": 
-        program_album(folder_path, playlist_name, artist)
+    program_genalph(folder_path, number, album, artist, track_name, file_name, input_artist, input_album)
+
+    #program_playlist(folder_path, playlist_name)
+    #program_album(folder_path, playlist_name, artist)
 
 
     
