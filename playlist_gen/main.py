@@ -13,7 +13,7 @@ if __name__ == '__main__':
     WINDOW = tk.Tk()
 
     #edit the window 
-    WINDOW.geometry('600x600')
+    WINDOW.geometry('600x650')
     WINDOW.title('Playlist Generator')
 
     #main vars

@@ -8,12 +8,17 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
     file_list = os.listdir(folder_path) #gets a list of each file name
     artist_song_dict = {} #a dictionary with key: artist, and value: song
     
+    #make sure it's only songs in file list
+    for file_name in file_list:
+        if file_name.split(".")[-1] == "jpg":
+            file_list.remove(file_name)
 
     #goes through each file, and reads in it's data to add to artist_song_dict
     for file_name in file_list:
         
         #opens up file in mst
         file_path = folder_path + "\\" + file_name 
+
         song_data = mst.load_file(file_path)
         
         #gets the data from the song
@@ -124,5 +129,5 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
 
 
 if __name__ == "__main__":
-    program_gen(r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\testplay - Copy", "Alphabetical", "Input", "None", "None", "Number + Name", "Test Artist", "Test Album")
-    #program_gen(r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\testplay2 - Copy", "File Name", "Input", "Input", "File Name", "Number + Name", "Paramore", "Riot!")
+    #program_gen(r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\testplay - Copy", "Alphabetical", "Input", "None", "None", "None", "Number + Name", "Test Artist", "Test Album", "")
+    program_gen(r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\testplay2 - Copy", "File Name", "Input", "Input", "File Name", "Jpg Path", "Number + Name", "Paramore", "Riot!", r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\testplay2 - Copy\\Paramore_-_Riot!.jpg")
