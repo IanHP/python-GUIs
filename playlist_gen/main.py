@@ -24,6 +24,7 @@ if __name__ == '__main__':
     data["album"] = "Input"
     data["artist"] = "None"
     data["track_name"] = "None"
+    data["album_art"] = "None"
     data["file_name"] = "Number + Name"
 
     #initial GUI

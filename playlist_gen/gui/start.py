@@ -28,12 +28,14 @@ def switch_alb_play(WINDOW, widget_list, data):
         data["album"] = "Input"
         data["artist"] = "None"
         data["track_name"] = "None"
+        data["album_art"] = "None"
         data["file_name"] = "Number + Name"
     elif data["preset"] == "album":
         data["number"] = "File Name"
         data["album"] = "Input"
         data["artist"] = "Input"
         data["track_name"] = "File Name"
+        data["album_art"] = "Jpg Path"
         data["file_name"] = "None"    
 
     #reset this page
@@ -156,6 +158,13 @@ def gui_start(WINDOW, data):
     combo.set(data["track_name"])
     widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"track_name"}])
 
+    #Album Art
+    title = ttk.Label(WINDOW, anchor=tk.E, text="Album Art: ")
+    combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
+    combo['values'] = ("None","Jpg Path")
+    combo.set(data["album_art"])
+    widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"album_art"}])
+
     #File Name
     title = ttk.Label(WINDOW, anchor=tk.E, text="File Name: ")
     combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
@@ -195,8 +204,14 @@ def gui_start(WINDOW, data):
     if data["artist"] != "None":
         label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Artist Name: ")
         entry = ttk.Entry(WINDOW, text = 'input_artist')
-        widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"input_artist"}])     
-    
+        widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"input_artist"}])  
+
+    #Album Art   
+    if data["album_art"] != "None":
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Art Path: ")
+        entry = ttk.Entry(WINDOW, text = 'input_art')
+        widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"input_art"}])  
+
     #What each song's file name should be
     if data["number"] == "File Name" or data["track_name"] == "File Name":
         label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*Song file names must have '[number] [title]' format.")

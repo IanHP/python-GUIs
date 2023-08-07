@@ -2,7 +2,7 @@ import os
 import music_tag as mst
 import random
 
-def program_gen(folder_path, number_type, album_type, artist_type, track_name_type, file_name_type, input_artist, input_album):
+def program_gen(folder_path, number_type, album_type, artist_type, track_name_type, album_art_type, file_name_type, input_artist, input_album, input_art):
 
     ##create dictionary with every song. Includes it's path, name, artist, and number
     file_list = os.listdir(folder_path) #gets a list of each file name
@@ -98,6 +98,12 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
             song_title = " ".join(split_file_name[1:])
             song_title = song_title.split(".")[:-1]
             song_data["title"] = song_title
+        
+        #album art
+        if album_art_type == "Jpg Path":
+            input_art = input_art.replace('"', "")
+            with open(input_art, 'rb') as img_in:
+                song_data["artwork"] = img_in.read()
         
         song_data.save()
 

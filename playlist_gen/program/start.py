@@ -28,6 +28,7 @@ def program_start(WINDOW, data):
     album = data["album"]
     artist = data["artist"]
     track_name = data["track_name"]
+    album_art = data["album_art"]
     file_name = data["file_name"]
 
     if "input_artist" in data.keys():
@@ -39,10 +40,15 @@ def program_start(WINDOW, data):
         input_album = data["input_album"]
     else:
         input_album = ""
+    
+    if "input_art" in data.keys():
+        input_art = data["input_art"]
+    else:
+        input_art = ""
 
 
     #create an album
-    program_gen(folder_path, number, album, artist, track_name, file_name, input_artist, input_album)
+    program_gen(folder_path, number, album, artist, track_name, album_art, file_name, input_artist, input_album, input_art)
 
     #program_playlist(folder_path, playlist_name)
     #program_album(folder_path, playlist_name, artist)
