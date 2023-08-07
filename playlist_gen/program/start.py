@@ -3,7 +3,7 @@ import tkinter_help as tkh
 from gui.generation import * 
 from gui.end import *
 
-from program.genalph import *
+from program.gen import *
 
 def program_start(WINDOW, data):
     """Once all the data has be inserted, this is the code that runs off
@@ -42,7 +42,7 @@ def program_start(WINDOW, data):
 
 
     #create an album
-    program_genalph(folder_path, number, album, artist, track_name, file_name, input_artist, input_album)
+    program_gen(folder_path, number, album, artist, track_name, file_name, input_artist, input_album)
 
     #program_playlist(folder_path, playlist_name)
     #program_album(folder_path, playlist_name, artist)
