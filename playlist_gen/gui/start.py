@@ -28,13 +28,13 @@ def switch_alb_play(WINDOW, widget_list, data):
         data["album"] = "Input"
         data["artist"] = "None"
         data["track_name"] = "None"
-        data["file_name"] = "None"
+        data["file_name"] = "Number + Name"
     elif data["preset"] == "album":
         data["number"] = "File Name"
         data["album"] = "Input"
         data["artist"] = "Input"
         data["track_name"] = "File Name"
-        data["file_name"] = "Number + Name"    
+        data["file_name"] = "None"    
 
     #reset this page
     tkh.destroy(widget_list)
