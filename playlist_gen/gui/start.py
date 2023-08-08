@@ -29,14 +29,18 @@ def switch_alb_play(WINDOW, widget_list, data):
         data["artist"] = "None"
         data["track_name"] = "None"
         data["album_art"] = "None"
+        data["genre"] = "None"
         data["file_name"] = "Number + Name"
+        data["disc"] = ("selected",)
     elif data["preset"] == "album":
         data["number"] = "File Name"
         data["album"] = "Input"
         data["artist"] = "Input"
         data["track_name"] = "File Name"
         data["album_art"] = "Jpg Path"
-        data["file_name"] = "None"    
+        data["genre"] = "None"
+        data["file_name"] = "None"  
+        data["disc"] = ()  
 
     #reset this page
     tkh.destroy(widget_list)
@@ -165,12 +169,31 @@ def gui_start(WINDOW, data):
     combo.set(data["album_art"])
     widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"album_art"}])
 
+    #Genre
+    title = ttk.Label(WINDOW, anchor=tk.E, text="Genre: ")
+    combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
+    combo['values'] = ("None","Input")
+    combo.set(data["genre"])
+    widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"genre"}])
+
     #File Name
     title = ttk.Label(WINDOW, anchor=tk.E, text="File Name: ")
     combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
     combo['values'] = ("None","Number + Name")
     combo.set(data["file_name"])
     widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"file_name"}])
+
+    #Reset disc numbers
+    if len(data["disc"]) > 0:
+        check_var = tk.IntVar(WINDOW, value="1") #sets up the button var
+    else:
+        check_var = tk.IntVar(WINDOW, value="0")
+    var1["test2"] = check_var
+    
+    gr_button = ttk.Checkbutton(WINDOW, text="Reset disc numbers", #creates widget
+                            variable=check_var) 
+    
+    widget_list.append([{"widget":gr_button,"name":"disc"}])
 
     #update button
     button = ttk.Button(WINDOW, text="Update", command=lambda:update_page(WINDOW, widget_list, data))
@@ -211,6 +234,12 @@ def gui_start(WINDOW, data):
         label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Art Path: ")
         entry = ttk.Entry(WINDOW, text = 'input_art')
         widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"input_art"}])  
+
+    #Genre  
+    if data["genre"] != "None":
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Genre: ")
+        entry = ttk.Entry(WINDOW, text = 'input_genre')
+        widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"input_genre"}])  
 
     #What each song's file name should be
     if data["number"] == "File Name" or data["track_name"] == "File Name":

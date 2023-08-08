@@ -13,7 +13,7 @@ if __name__ == '__main__':
     WINDOW = tk.Tk()
 
     #edit the window 
-    WINDOW.geometry('600x650')
+    WINDOW.geometry('600x750')
     WINDOW.title('Playlist Generator')
 
     #main vars
@@ -25,7 +25,9 @@ if __name__ == '__main__':
     data["artist"] = "None"
     data["track_name"] = "None"
     data["album_art"] = "None"
+    data["genre"] = "None"
     data["file_name"] = "Number + Name"
+    data["disc"] = ("selected",)
 
     #initial GUI
     gui_start(WINDOW, data)
