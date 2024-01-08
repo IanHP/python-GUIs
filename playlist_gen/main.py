@@ -19,15 +19,15 @@ if __name__ == '__main__':
     #main vars
     data = {} #holds all of the outputs from widgets in a dictionary
     data["folder_path"] = ""
-    data["preset"] = "playlist"
-    data["number"] = "Alphabetical"
-    data["album"] = "Input"
+    data["preset"] = "reset"
+    data["number"] = "None"
+    data["album"] = "None"
     data["artist"] = "None"
     data["track_name"] = "None"
     data["album_art"] = "None"
     data["genre"] = "None"
-    data["file_name"] = "Number + Name"
-    data["disc"] = ("selected",)
+    data["file_name"] = "None"
+    data["disc"] = ()
 
     #initial GUI
     gui_start(WINDOW, data)

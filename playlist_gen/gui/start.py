@@ -41,6 +41,15 @@ def switch_alb_play(WINDOW, widget_list, data):
         data["genre"] = "None"
         data["file_name"] = "None"  
         data["disc"] = ()  
+    elif data["preset"] == "reset":
+        data["number"] = "None"
+        data["album"] = "None"
+        data["artist"] = "None"
+        data["track_name"] = "None"
+        data["album_art"] = "None"
+        data["genre"] = "None"
+        data["file_name"] = "None"  
+        data["disc"] = ()    
 
     #reset this page
     tkh.destroy(widget_list)
@@ -111,6 +120,10 @@ def gui_start(WINDOW, data):
     
     button_var = tk.StringVar(WINDOW, data["preset"])
     var1["test"] = button_var
+
+    #Creates a reset preset
+    button1 = ttk.Radiobutton(text="Reset Preset: ", variable = button_var, value = "reset", command=lambda:switch_alb_play(WINDOW, widget_list, data))
+    widget_list.append([{"widget":button1,"name":"preset","button_var":button_var}])
     
     #Creates a playlist
     button1 = ttk.Radiobutton(text="Create a playlist: ", variable = button_var, value = "playlist", command=lambda:switch_alb_play(WINDOW, widget_list, data))
@@ -204,7 +217,7 @@ def gui_start(WINDOW, data):
 
     ## Get Data
     #line
-    if data["album"] != "None" or data["artist"] != "None" or (data["number"] == "File Name" or data["track_name"] == "File Name"):
+    if data["album"] != "None" or data["artist"] != "None" or (data["number"] == "File Name" or data["track_name"] == "File Name") or data["album_art"] != "None":
         line = ttk.Label(
             WINDOW,
             anchor=tk.E,
