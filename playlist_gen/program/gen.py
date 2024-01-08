@@ -1,6 +1,7 @@
 import os 
 import music_tag as mst
 import random
+import PIL
 
 def program_gen(folder_path, number_type, album_type, artist_type, track_name_type, album_art_type, genre_type, file_name_type, disc_type, input_artist, input_album, input_art, input_genre):
 
@@ -109,6 +110,8 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
             input_art = input_art.replace('"', "")
             with open(input_art, 'rb') as img_in:
                 song_data["artwork"] = img_in.read()
+                song_data["artwork"].first.thumbnail([64, 64])
+                song_data["artwork"].first.raw_thumbnail([64, 64])
         
         #genre
         if genre_type == "Input":
@@ -139,4 +142,4 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
 
 if __name__ == "__main__":
     #program_gen(r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\testplay - Copy", "Alphabetical", "Input", "None", "None", "None", "Number + Name", "Test Artist", "Test Album", "")
-    program_gen(r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\testplay2 - Copy", "File Name", "Input", "Input", "File Name", "Jpg Path", "Number + Name", "Paramore", "Riot!", r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\testplay2 - Copy\\Paramore_-_Riot!.jpg")
+    program_gen(r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\!Playlists\\testplay2 - Copy", "File Name", "Input", "Input", "File Name", "Jpg Path", "Input", "Number + Name", (0,0), "Paramore", "Riot!", r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\!Playlists\\testplay2 - Copy\\Paramore_-_Riot!.jpg", "test")

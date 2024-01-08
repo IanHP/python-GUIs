@@ -87,6 +87,9 @@ def gui_start(WINDOW, data):
     widget_list.append([{"widget":label,"columnspan":1}, {"widget":entry,"columnspan":1,"name":"folder_path"}])    
     label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*can include \" & should NOT end with a \\")
     widget_list.append([{"widget":label,"columnspan":3}])    
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*folder must only have jpgs and music files")
+    widget_list.append([{"widget":label,"columnspan":3}])    
+
 
     ## presets
     #line
