@@ -76,6 +76,7 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
         #edit metadata of song
         song_data = song["song"]
         
+        #get path
         file_path = song["file_path"]
         file_path_list = file_path.split("\\")
         file_name = file_path_list[-1]
@@ -85,10 +86,30 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
         if number_type == "Alphabetical" or number_type == "Random":
             song_data["tracknumber"] = song_index
         elif number_type == "File Name":
-            split_file_name = file_name.split(" ")
-            song_number = int(split_file_name[0])
-            song_data["tracknumber"] = song_number
-            song_index = song_number
+            
+            #see if disc number is there
+            disc_number_check = file_name.split("-")
+            disc_fail = False
+            disc_index = -1
+            
+            if len(disc_number_check) > 1:
+                song_number = disc_number_check[1].split(" ")[0]
+                disc_number = disc_number_check[0]
+                if song_number.isdigit() and disc_number.isdigit():
+                    song_data["discnumber"] = int(disc_number)
+                    song_data["totaldiscs"] = 2  
+                    song_data["tracknumber"] = int(song_number)
+                    disc_index = disc_number
+                else:
+                    disc_fail = True
+            else:
+                disc_fail = True
+            if disc_fail:
+                split_file_name = file_name.split(" ")
+                song_number = int(split_file_name[0])
+                song_data["tracknumber"] = song_number
+            
+            song_index = int(song_number)
 
         #album name
         if album_type == "Input":
@@ -132,7 +153,13 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
                 song_number_str = '0' + str(song_index)
             
             song_title = str(song_data["title"]).replace("<","_").replace(">","_").replace(":","_").replace("\"","_").replace("/","_").replace("\\","_").replace("|","_").replace("?","_").replace("*","_")
-            file_path_list[-1] = f'{song_number_str} {song_title}.{file_ending}'
+            
+            if disc_index == -1:
+                file_path_list[-1] = f'{song_number_str} {song_title}.{file_ending}'
+            else:
+                disc_index_str = str(disc_index)
+                file_path_list[-1] = f'{disc_index_str}-{song_number_str} {song_title}.{file_ending}'
+            
             new_file_path = '\\'.join(file_path_list)
             
             file_list_check = os.listdir(folder_path)
@@ -142,4 +169,5 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
 
 if __name__ == "__main__":
     #program_gen(r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\testplay - Copy", "Alphabetical", "Input", "None", "None", "None", "Number + Name", "Test Artist", "Test Album", "")
-    program_gen(r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\!Playlists\\testplay2 - Copy", "File Name", "Input", "Input", "File Name", "Jpg Path", "Input", "Number + Name", (0,0), "Paramore", "Riot!", r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\!Playlists\\testplay2 - Copy\\Paramore_-_Riot!.jpg", "test")
+    program_gen(r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\!Playlists\\testplay - Copy", "File Name", "Input", "None", "None", "None", "None", "None", (), "", "Rush Chronicles", r"", "")
+#def program_gen(folder_path, number_type, album_type, artist_type, track_name_type, album_art_type, genre_type, file_name_type, disc_type, input_artist, input_album, input_art, input_genre):

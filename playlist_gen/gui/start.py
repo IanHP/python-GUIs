@@ -259,9 +259,9 @@ def gui_start(WINDOW, data):
 
     #What each song's file name should be
     if data["number"] == "File Name" or data["track_name"] == "File Name":
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*Song file names must have '[number] [title]' format.")
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*Song file names must have '[number] [title]' format. (Ex: '26 Dead Ringer')")
         widget_list.append([{"widget":label,"columnspan":90}])  
-        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*Ex: '26 Dead Ringer'")
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="*If you want disc have '[disc]-[number] [title]'")
         widget_list.append([{"widget":label,"columnspan":90}])  
 
     ## Buttons
