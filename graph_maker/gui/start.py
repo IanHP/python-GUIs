@@ -3,21 +3,26 @@ import tkinter.ttk as ttk
 import numpy as np
 import tkinter_help as tkh
 
-from gui.next import * 
+from gui.plots import * 
+from program.plot_num import *
 
 ## LIST OF FUNCTIONS USED IN THIS GUI ##
 def next_page(WINDOW, widget_list, data):
 
     #save all of the data
     data = tkh.save_data(widget_list, data)
+    data["graph_num"] = plot_num(data)
+    data["graph_num_max"] = data["graph_num"]
+    data["graphs"] = [{}]
 
     #reset this page
     tkh.destroy(widget_list)
 
     #setup next page
-    gui_next(WINDOW, data)
+    gui_plots(WINDOW, data)
 
 def update_page(WINDOW, widget_list, data):
+
     #save all of the data
     data = tkh.save_data(widget_list, data)
 
@@ -118,7 +123,23 @@ def gui_start(WINDOW, data):
         text = tk.Text(WINDOW, height=5, width = 52)
         widget_list.append([{"widget":text,"name":"mosaic","columnspan":10}])
 
- 
+    #If save and/or show
+    #widget_list.append([])
+    if len(data["fig_save"]) > 0:
+        check_var = tk.IntVar(WINDOW, value="1") #sets up the button var
+    else:
+        check_var = tk.IntVar(WINDOW, value="0")
+    var1["test"] = check_var
+    button = ttk.Checkbutton(WINDOW, text="Save Figure", variable=check_var)
+    widget_list.append([{"widget":button,"name":"fig_save"}])
+
+    if len(data["fig_show"]) > 0:
+        check_var = tk.IntVar(WINDOW, value="1") #sets up the button var
+    else:
+        check_var = tk.IntVar(WINDOW, value="0")
+    var1["test2"] = check_var
+    button = ttk.Checkbutton(WINDOW, text="Show Figure", variable=check_var)
+    widget_list.append([{"widget":button,"name":"fig_show"}])
 
 
 

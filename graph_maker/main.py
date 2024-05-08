@@ -25,6 +25,9 @@ if __name__ == '__main__':
         "column_c":"",
         "mosaic":""
     } 
+   
+    data["fig_show"] = ()
+    data["fig_save"] = ()
 
     #initial GUI
     gui_start(WINDOW, data)
