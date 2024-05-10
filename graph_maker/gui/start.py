@@ -11,12 +11,22 @@ def next_page(WINDOW, widget_list, data):
 
     #save all of the data
     data = tkh.save_data(widget_list, data)
-    data["graph_num"] = plot_num(data)
-    data["graph_num_max"] = data["graph_num"]
-    data["graphs"] = [{}]
 
     #reset this page
     tkh.destroy(widget_list)
+
+    #setup data for next plot
+    data["graph_num"] = plot_num(data)
+    data["graph_num_max"] = data["graph_num"]
+
+    graph_index = data["graph_num_max"] - data["graph_num"]
+    data["graphs"].append({})
+    data["graphs"][graph_index] = {
+        "annotation_text":"",
+        "annotation_xy":"",
+        "annotation_arrow":(),
+        "annotation_arrow_xy":""
+    } 
 
     #setup next page
     gui_plots(WINDOW, data)

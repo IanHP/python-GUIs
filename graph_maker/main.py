@@ -23,11 +23,12 @@ if __name__ == '__main__':
         "fig_height":"4.8",
         "row_c":"",
         "column_c":"",
-        "mosaic":""
+        "mosaic":"",
+        "fig_show":(),
+        "fig_save":(),
+        "graphs":[]
+
     } 
-   
-    data["fig_show"] = ()
-    data["fig_save"] = ()
 
     #initial GUI
     gui_start(WINDOW, data)
