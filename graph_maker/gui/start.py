@@ -22,10 +22,18 @@ def next_page(WINDOW, widget_list, data):
     graph_index = data["graph_num_max"] - data["graph_num"]
     data["graphs"].append({})
     data["graphs"][graph_index] = {
-        "annotation_text":"",
-        "annotation_xy":"",
-        "annotation_arrow":(),
-        "annotation_arrow_xy":""
+           "annotation_text":"",
+            "annotation_xy":"",
+            "annotation_arrow":(),
+            "annotation_arrow_xy":"",
+            "x_limits":"",
+            "y_limits":"",
+            "x_label":"",
+            "y_label":"",
+            "title":"",
+            "minor_ticks":(),
+            "tick_size":"",
+            "legend":()
     } 
 
     #setup next page
@@ -97,7 +105,7 @@ def gui_start(WINDOW, data):
     
     #Select type of figure
     button_var = tk.StringVar(WINDOW, data["fig_type"])
-    var1["test"] = button_var
+    var1["test1"] = button_var
 
     button = ttk.Radiobutton(text="Single Graph", variable = button_var, value = "single", command=lambda:update_page(WINDOW, widget_list, data))
     widget_list.append([{"widget":button,"name":"fig_type","button_var":button_var}])
@@ -139,7 +147,7 @@ def gui_start(WINDOW, data):
         check_var = tk.IntVar(WINDOW, value="1") #sets up the button var
     else:
         check_var = tk.IntVar(WINDOW, value="0")
-    var1["test"] = check_var
+    var1["test2"] = check_var
     button = ttk.Checkbutton(WINDOW, text="Save Figure", variable=check_var)
     widget_list.append([{"widget":button,"name":"fig_save"}])
 
@@ -147,7 +155,7 @@ def gui_start(WINDOW, data):
         check_var = tk.IntVar(WINDOW, value="1") #sets up the button var
     else:
         check_var = tk.IntVar(WINDOW, value="0")
-    var1["test2"] = check_var
+    var1["test3"] = check_var
     button = ttk.Checkbutton(WINDOW, text="Show Figure", variable=check_var)
     widget_list.append([{"widget":button,"name":"fig_show"}])
 

@@ -10,7 +10,7 @@ def next_page(WINDOW, widget_list, data):
 
     #save all of the data
     graph_index = data["graph_num_max"] - data["graph_num"]
-    data["graphs"][graph_index] = tkh.save_data(widget_list, data)
+    data["graphs"][graph_index] = tkh.save_data(widget_list, data["graphs"][graph_index])
     data["graph_num"] -= 1
 
     #reset this page
@@ -24,7 +24,15 @@ def next_page(WINDOW, widget_list, data):
             "annotation_text":"",
             "annotation_xy":"",
             "annotation_arrow":(),
-            "annotation_arrow_xy":""
+            "annotation_arrow_xy":"",
+            "x_limits":"",
+            "y_limits":"",
+            "x_label":"",
+            "y_label":"",
+            "title":"",
+            "minor_ticks":(),
+            "tick_size":"",
+            "legend":()
 
         } 
         gui_plots(WINDOW, data)
@@ -81,8 +89,8 @@ def gui_plots(WINDOW, data):
 
 
     #Graph Section
-    label = ttk.Label(WINDOW, anchor=tk.CENTER, text=f"Graph {graph_index+1}/{graph_max+1} Settings",font=("Helvetica","12","bold"))
-    widget_list.append([{"widget":label,"columnspan":1}])
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text=f"Graph {graph_index+1}/{graph_max} Settings",font=("Helvetica","12","bold"))
+    widget_list.append([{"widget":label,"columnspan":2}])
 
     ##annotations
     #Text Entry
@@ -100,7 +108,7 @@ def gui_plots(WINDOW, data):
         check_var = tk.IntVar(WINDOW, value="1") #sets up the button var
     else:
         check_var = tk.IntVar(WINDOW, value="0")
-    var1["test2"] = check_var
+    var1["test1"] = check_var
     button = ttk.Checkbutton(WINDOW, text="Arrow", variable=check_var, command=lambda:update_page(WINDOW, widget_list, data))
 
     #If shown, location of arrow
@@ -110,18 +118,58 @@ def gui_plots(WINDOW, data):
         widget_list.append([{"widget":button,"name":"annotation_arrow"},{"widget":label},{"widget":entry,"name":"annotation_arrow_xy"}])
     else:
         widget_list.append([{"widget":button,"name":"annotation_arrow"}])
+    
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text=" ")
+    widget_list.append([{"widget":label,"columnspan":1}])
+ 
 
     #xaxis / yaxis limit
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="X min,max: ")
+    entry = ttk.Entry(WINDOW, text = 'x_limits')
+    widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"x_limits"}])
+
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Y min,max: ")
+    entry = ttk.Entry(WINDOW, text = 'y_limits')
+    widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"y_limits"}]) 
 
     #xaxis / yaxis label
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="X label: ")
+    entry = ttk.Entry(WINDOW, text = 'x_label')
+    widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"x_label"}])
+
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Y label: ")
+    entry = ttk.Entry(WINDOW, text = 'y_label')
+    widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"y_label"}])
 
     #title label
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Title: ")
+    entry = ttk.Entry(WINDOW, text = 'title')
+    widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"title"}])
 
+    
     #tick stuff
+    if 'selected' in dat2["minor_ticks"]:
+        check_var = tk.IntVar(WINDOW, value="1") #sets up the button var
+    else:
+        check_var = tk.IntVar(WINDOW, value="0")
+    var1["test2"] = check_var
+    button = ttk.Checkbutton(WINDOW, text="Minor Ticks", variable=check_var, command=lambda:update_page(WINDOW, widget_list, data))
+    widget_list.append([{"widget":button,"name":"minor_ticks"}])
+    
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Tick size: ")
+    entry = ttk.Entry(WINDOW, text = 'tick_size')
+    widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"tick_size"}])
+
     
     #legend
+    if 'selected' in dat2["legend"]:
+        check_var = tk.IntVar(WINDOW, value="1") #sets up the button var
+    else:
+        check_var = tk.IntVar(WINDOW, value="0")
+    var1["test3"] = check_var
+    button = ttk.Checkbutton(WINDOW, text="Legend", variable=check_var, command=lambda:update_page(WINDOW, widget_list, data))
+    widget_list.append([{"widget":button,"name":"legend"}])
 
-    
     #generate forward / backward buttons
     back_button = ttk.Button(
         WINDOW,
