@@ -156,7 +156,7 @@ def gui_plots(WINDOW, data):
     button = ttk.Checkbutton(WINDOW, text="Minor Ticks", variable=check_var, command=lambda:update_page(WINDOW, widget_list, data))
     widget_list.append([{"widget":button,"name":"minor_ticks"}])
     
-    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Tick size: ")
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Tick text size: ")
     entry = ttk.Entry(WINDOW, text = 'tick_size')
     widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"tick_size"}])
 
