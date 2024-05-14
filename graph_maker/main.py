@@ -14,7 +14,7 @@ if __name__ == '__main__':
 
     #edit the window 
     WINDOW.geometry('500x600')
-    WINDOW.title('GUI Template')
+    WINDOW.title('Graph Maker 3k')
 
     #main vars
     data = { #holds all of the outputs from widgets in a dictionary

@@ -6,40 +6,43 @@ import tkinter_help as tkh
 from program.start import * 
 
 ## LIST OF FUNCTIONS USED IN THIS GUI ##
-def next_page(WINDOW, widget_list, data):
+def setup_plots(WINDOW, data):
+    graph_index = data["graph_num_max"] - data["graph_num"]
+    data["graphs"].append({})
+    data["graphs"][graph_index] = {
+        "annotation_text":"",
+        "annotation_xy":"",
+        "annotation_arrow":(),
+        "annotation_arrow_xy":"",
+        "x_limits":"",
+        "y_limits":"",
+        "x_label":"",
+        "y_label":"",
+        "title":"",
+        "minor_ticks":(),
+        "tick_size":"",
+        "legend":(),
+        "data_num":"",
+        "datas":[]
+    }     
+    gui_plots(WINDOW, data)
+
+def plots_next_page(WINDOW, widget_list, data):
 
     #save all of the data
     graph_index = data["graph_num_max"] - data["graph_num"]
     data["graphs"][graph_index] = tkh.save_data(widget_list, data["graphs"][graph_index])
-    data["graph_num"] -= 1
 
     #reset this page
     tkh.destroy(widget_list)
 
     #setup next page
-    if data["graph_num"] > 0: 
-        graph_index = data["graph_num_max"] - data["graph_num"]
-        data["graphs"].append({})
-        data["graphs"][graph_index] = {
-            "annotation_text":"",
-            "annotation_xy":"",
-            "annotation_arrow":(),
-            "annotation_arrow_xy":"",
-            "x_limits":"",
-            "y_limits":"",
-            "x_label":"",
-            "y_label":"",
-            "title":"",
-            "minor_ticks":(),
-            "tick_size":"",
-            "legend":()
+    data["graphs"][graph_index]["data_num"] = int(data["graphs"][graph_index]["data_num"])
+    data["graphs"][graph_index]["data_num_max"] = data["graphs"][graph_index]["data_num"]
+    
+    setup_data(WINDOW, data)
 
-        } 
-        gui_plots(WINDOW, data)
-    else:
-        program_start(WINDOW, data)
-
-def update_page(WINDOW, widget_list, data):
+def plots_update_page(WINDOW, widget_list, data):
 
     #save all of the data
     graph_index = data["graph_num_max"] - data["graph_num"]
@@ -109,7 +112,7 @@ def gui_plots(WINDOW, data):
     else:
         check_var = tk.IntVar(WINDOW, value="0")
     var1["test1"] = check_var
-    button = ttk.Checkbutton(WINDOW, text="Arrow", variable=check_var, command=lambda:update_page(WINDOW, widget_list, data))
+    button = ttk.Checkbutton(WINDOW, text="Arrow", variable=check_var, command=lambda:plots_update_page(WINDOW, widget_list, data))
 
     #If shown, location of arrow
     if 'selected' in dat2["annotation_arrow"]:
@@ -153,7 +156,7 @@ def gui_plots(WINDOW, data):
     else:
         check_var = tk.IntVar(WINDOW, value="0")
     var1["test2"] = check_var
-    button = ttk.Checkbutton(WINDOW, text="Minor Ticks", variable=check_var, command=lambda:update_page(WINDOW, widget_list, data))
+    button = ttk.Checkbutton(WINDOW, text="Minor Ticks", variable=check_var, command=lambda:plots_update_page(WINDOW, widget_list, data))
     widget_list.append([{"widget":button,"name":"minor_ticks"}])
     
     label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Tick text size: ")
@@ -167,8 +170,14 @@ def gui_plots(WINDOW, data):
     else:
         check_var = tk.IntVar(WINDOW, value="0")
     var1["test3"] = check_var
-    button = ttk.Checkbutton(WINDOW, text="Legend", variable=check_var, command=lambda:update_page(WINDOW, widget_list, data))
+    button = ttk.Checkbutton(WINDOW, text="Legend", variable=check_var, command=lambda:plots_update_page(WINDOW, widget_list, data))
     widget_list.append([{"widget":button,"name":"legend"}])
+
+    
+    #number of data
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="# of data: ")
+    entry = ttk.Entry(WINDOW, text = 'data_num')
+    widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"data_num"}])
 
     #generate forward / backward buttons
     back_button = ttk.Button(
@@ -179,7 +188,7 @@ def gui_plots(WINDOW, data):
     front_button = ttk.Button(
         WINDOW,
         text="-->",
-        command=lambda: next_page(WINDOW, widget_list, data)
+        command=lambda: plots_next_page(WINDOW, widget_list, data)
     )
     widget_list.append([{"widget":back_button}, 
                         {"widget":front_button}])
@@ -191,3 +200,183 @@ def gui_plots(WINDOW, data):
 
 
 
+
+
+
+
+
+
+
+
+
+"""================THE DATA PORTION================"""
+
+## LIST OF FUNCTIONS USED IN THIS GUI ##
+def setup_data(WINDOW, data):
+    graph_index = data["graph_num_max"] - data["graph_num"]
+    data_index = data["graphs"][graph_index]["data_num_max"] - data["graphs"][graph_index]["data_num"]
+    data["graphs"][graph_index]["datas"].append({})
+    data["graphs"][graph_index]["datas"][data_index] = {
+        "plot_type":"plot",
+        "x_file":"",
+        "y_file":"",
+        "line_color":"",
+        "line_style":"solid",
+        "marker_style":"none"
+
+    }
+
+    gui_data(WINDOW, data)
+
+def data_next_page(WINDOW, widget_list, data):
+
+    #save all of the data
+    graph_index = data["graph_num_max"] - data["graph_num"]
+    data_index = data["graphs"][graph_index]["data_num_max"] - data["graphs"][graph_index]["data_num"]
+    data["graphs"][graph_index]["datas"][data_index] = tkh.save_data(widget_list, data["graphs"][graph_index]["datas"][data_index])
+    data["graphs"][graph_index]["data_num"] -= 1
+
+    #reset this page
+    tkh.destroy(widget_list)
+
+    #setup next page
+    if data["graphs"][graph_index]["data_num"] > 0:
+        setup_data(WINDOW, data)
+    
+    elif data["graphs"][graph_index]["data_num"] <= 0 and data["graph_num"] > 1: 
+        data["graph_num"] -= 1
+        setup_plots(WINDOW, data)
+
+    elif data["graphs"][graph_index]["data_num"] <= 0 and data["graph_num"] <= 1:
+        program_start(WINDOW, data)
+
+def data_update_page(WINDOW, widget_list, data):
+
+    #save all of the data
+    graph_index = data["graph_num_max"] - data["graph_num"]
+    data_index = data["graphs"][graph_index]["data_num_max"] - data["graphs"][graph_index]["data_num"]
+    data["graphs"][graph_index]["datas"][data_index] = tkh.save_data(widget_list, data["graphs"][graph_index]["datas"][data_index])
+
+    #reset this page
+    tkh.destroy(widget_list)
+
+    #setup next page
+    gui_data(WINDOW, data)
+
+
+## LIST OF FUNCTIONS USED IN THIS GUI ##
+
+
+def gui_data(WINDOW, data):
+    """The second frame of the GUI
+    """
+    #as this will be run many times for different graphs, each one is stored as an index in a list. Add on top the data list AHHHHH
+    graph_max = data["graph_num_max"]
+    graph_index = graph_max - data["graph_num"]
+
+    data_max = data["graphs"][graph_index]["data_num_max"]
+    data_index = data_max - data["graphs"][graph_index]["data_num"]
+    
+    dat2 = data["graphs"][graph_index]["datas"][data_index] #this holds all data referenced in this section
+
+    
+    #setup up main variables
+    widget_list = [] #list of every widget. 1d = each row. 2d = each widget
+    
+    #title at the top
+    title = ttk.Label(
+        WINDOW,
+        anchor=tk.E,
+        text="Graph Generator",
+        font=("Helvetica","16","bold")
+    )
+    widget_list.append([{"widget":title,"columnspan":5}])
+    
+    #line
+    line = ttk.Label(
+        WINDOW,
+        anchor=tk.E,
+        text="-------------------------------------"
+    )
+    widget_list.append([{"widget":line,"columnspan":50}]) 
+
+    #Data Section
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text=f"Data {data_index+1}/{data_max} Settings",font=("Helvetica","12","bold"))
+    widget_list.append([{"widget":label,"columnspan":2}])
+
+
+    #type of data
+    button_var = tk.StringVar(WINDOW, dat2["plot_type"])
+    var1["test10"] = button_var
+
+    #Creates a reset preset
+    button1 = ttk.Radiobutton(text="Plot (line): ", variable = button_var, value = "plot", command=lambda:data_update_page(WINDOW, widget_list, data))
+    widget_list.append([{"widget":button1,"name":"plot_type","button_var":button_var}])
+    
+    #Creates a playlist
+    button1 = ttk.Radiobutton(text="Scatter: ", variable = button_var, value = "scatter", command=lambda:data_update_page(WINDOW, widget_list, data))
+    widget_list.append([{"widget":button1,"name":"plot_type","button_var":button_var}])
+
+    #Creates an album
+    button1 = ttk.Radiobutton(text="Histogram: ", variable = button_var, value = "bar", command=lambda:data_update_page(WINDOW, widget_list, data))
+    widget_list.append([{"widget":button1,"name":"plot_type","button_var":button_var}])
+
+
+    #x and y data
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Note: file addresses can have \" ")
+    widget_list.append([{"widget":label,"columnspan":2}])
+
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="X data file: ")
+    entry = ttk.Entry(WINDOW, text = 'x_file')
+    widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"title"}])
+
+    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Y data file: ")
+    entry = ttk.Entry(WINDOW, text = 'y_file')
+    widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"title"}])
+
+
+    #plot data
+    if dat2["plot_type"] == "plot":
+        
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="")
+        widget_list.append([{"widget":label,"columnspan":1}])
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Line Settings")
+        widget_list.append([{"widget":label,"columnspan":1}])
+
+        #color
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Line color: ")
+        entry = ttk.Entry(WINDOW, text = 'line_color')
+        widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"line_color"}])
+
+        #line style
+        title = ttk.Label(WINDOW, anchor=tk.E, text="Line Style: ")
+        combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
+        combo['values'] = ("solid","dashed","dashdot","dotted")
+        combo.set(dat2["line_style"])
+        widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"line_style"}])
+
+        #marker style
+        title = ttk.Label(WINDOW, anchor=tk.E, text="Markers: ")
+        combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
+        combo['values'] = ("none","point","circle","triangle down","octagon","square","star")
+        combo.set(dat2["marker_style"])
+        widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"marker_style"}])
+
+
+
+    #generate forward / backward buttons
+    back_button = ttk.Button(
+        WINDOW,
+        text="Exit",
+        command=WINDOW.destroy
+    )
+    front_button = ttk.Button(
+        WINDOW,
+        text="-->",
+        command=lambda: data_next_page(WINDOW, widget_list, data)
+    )
+    widget_list.append([{"widget":back_button}, 
+                        {"widget":front_button}])
+
+    #place everything
+    tkh.place_widgets(WINDOW, widget_list)
