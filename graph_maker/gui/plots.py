@@ -22,7 +22,7 @@ def setup_plots(WINDOW, data):
         "minor_ticks":(),
         "tick_size":"",
         "legend":(),
-        "data_num":"",
+        "data_num":"1",
         "datas":[]
     }     
     gui_plots(WINDOW, data)
@@ -177,6 +177,8 @@ def gui_plots(WINDOW, data):
     #number of data
     label = ttk.Label(WINDOW, anchor=tk.CENTER, text="# of data: ")
     entry = ttk.Entry(WINDOW, text = 'data_num')
+    entry.delete(0, tk.END)
+    entry.insert(0,dat2["data_num"])
     widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"data_num"}])
 
     #generate forward / backward buttons
@@ -222,7 +224,9 @@ def setup_data(WINDOW, data):
         "y_file":"",
         "line_color":"",
         "line_style":"solid",
-        "marker_style":"none"
+        "marker_style":"none",
+        "marker_size":"",
+        "bar_num":""
 
     }
 
@@ -330,9 +334,10 @@ def gui_data(WINDOW, data):
     entry = ttk.Entry(WINDOW, text = 'x_file')
     widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"title"}])
 
-    label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Y data file: ")
-    entry = ttk.Entry(WINDOW, text = 'y_file')
-    widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"title"}])
+    if dat2["plot_type"] != "bar":
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Y data file: ")
+        entry = ttk.Entry(WINDOW, text = 'y_file')
+        widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"title"}])
 
 
     #plot data
@@ -361,8 +366,47 @@ def gui_data(WINDOW, data):
         combo['values'] = ("none","point","circle","triangle down","octagon","square","star")
         combo.set(dat2["marker_style"])
         widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"marker_style"}])
+    
+    elif dat2["plot_type"] == "scatter":
+        
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="")
+        widget_list.append([{"widget":label,"columnspan":1}])
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Scatter Settings")
+        widget_list.append([{"widget":label,"columnspan":1}])
+        
+        #color array
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Color (hex or array): ")
+        entry = ttk.Entry(WINDOW, text = 'line_color')
+        widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"line_color"}])
+    
+        #marker style
+        title = ttk.Label(WINDOW, anchor=tk.E, text="Markers: ")
+        combo = ttk.Combobox(textvariable=tk.StringVar(WINDOW))
+        combo['values'] = ("none","point","circle","triangle down","octagon","square","star")
+        combo.set(dat2["marker_style"])
+        widget_list.append([{"widget":title,"columnspan":1},{"widget":combo,"columnspan":1,"name":"marker_style"}])
+        
+        #size array
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Marker Size: ")
+        entry = ttk.Entry(WINDOW, text = 'marker_size')
+        widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"marker_size"}])
 
-
+    elif dat2["plot_type"] == "bar":
+        
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="")
+        widget_list.append([{"widget":label,"columnspan":1}])
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Histogram Settings")
+        widget_list.append([{"widget":label,"columnspan":1}])
+        
+        #number of bars
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Number of Bars: ")
+        entry = ttk.Entry(WINDOW, text = 'bar_num')
+        widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"bar_num"}])
+        
+        #color
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Color: ")
+        entry = ttk.Entry(WINDOW, text = 'line_color')
+        widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"line_color"}])
 
     #generate forward / backward buttons
     back_button = ttk.Button(
