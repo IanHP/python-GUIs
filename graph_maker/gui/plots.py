@@ -226,7 +226,7 @@ def setup_data(WINDOW, data):
         "line_style":"solid",
         "marker_style":"none",
         "marker_size":"",
-        "bar_num":""
+        "bar_num":"10"
 
     }
 
@@ -332,12 +332,12 @@ def gui_data(WINDOW, data):
 
     label = ttk.Label(WINDOW, anchor=tk.CENTER, text="X data file: ")
     entry = ttk.Entry(WINDOW, text = 'x_file')
-    widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"title"}])
+    widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"x_file"}])
 
     if dat2["plot_type"] != "bar":
         label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Y data file: ")
         entry = ttk.Entry(WINDOW, text = 'y_file')
-        widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"title"}])
+        widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"y_file"}])
 
 
     #plot data
@@ -401,6 +401,8 @@ def gui_data(WINDOW, data):
         #number of bars
         label = ttk.Label(WINDOW, anchor=tk.CENTER, text="Number of Bars: ")
         entry = ttk.Entry(WINDOW, text = 'bar_num')
+        entry.delete(0, tk.END)
+        entry.insert(0,dat2["bar_num"])
         widget_list.append([{"widget":label,"columnspan":1},{"widget":entry,"columnspan":1,"name":"bar_num"}])
         
         #color

@@ -1,4 +1,40 @@
 import matplotlib.pyplot as plt
+import numpy as np
+
+def data_display(fig, ax, data):
+    #read in data
+    if data["x_file"] != "":
+        if data["x_file"].endswith(".csv"):
+            x_data = np.loadtxt(data["x_file"],delimiter=",")
+        else:
+            x_data = np.loadtxt(data["x_file"])
+
+    if data["y_file"] != "":
+        if data["y_file"].endswith(".csv"):
+            y_data = np.loadtxt(data["y_file"],delimiter=",")
+        else:
+            y_data = np.loadtxt(data["y_file"])
+    
+    #create different kinds of plots
+    marker_dict = {"none":"none","point":".","circle":"o","triangle down":"v","octagon":"8","square":"s","star":"*"}
+    if data["line_color"] == "":
+        data["line_color"] = "#1F77B4"
+    if data["marker_size"] == "":
+        data["marker_size"] = plt.rcParams['lines.markersize'] ** 2
+
+    if data["plot_type"] == "plot":
+        marker = marker_dict[data["marker_style"]]
+        ax.plot(x_data, y_data, color=data["line_color"], linestyle=data["line_style"], marker=marker)
+    elif data["plot_type"] == "scatter":
+        marker = marker_dict[data["marker_style"]]
+        ax.scatter(x_data, y_data, c=data["line_color"], marker=marker, s=data["marker_size"])
+    elif data["plot_type"] == "bar":
+        hist, bins = np.histogram(x_data, bins=int(data["bar_num"]))
+        ax.stairs(hist, bins, color=data["line_color"])
+
+    
+    return fig, ax
+
 
 def string_to_coord(string):
     xy = string.split(",")
@@ -9,8 +45,6 @@ def string_to_coord(string):
 
     return xy
         
-
-
 def plot_display(fig, ax, data):
     #For each plot, it will display the stuff
 
@@ -59,6 +93,10 @@ def plot_display(fig, ax, data):
     if 'selected' in data["legend"]:
         ax.legend()
 
+    #data display
+    for dat2 in data["datas"]:
+        fig, ax = data_display(fig, ax, dat2)
+
     return fig, ax
 
 def test(data):
@@ -91,12 +129,22 @@ def test(data):
                 mosaic_list.append([])
         
         fig, axes = plt.subplot_mosaic(mosaic_list, figsize=wh)
-    
+
     #for each graph in figure
     if data["fig_type"] == "multiple" or data["fig_type"] == "mosaic":
-        for i,ax in enumerate(axes):
-            dat2 = data["graphs"][i]
-            fig, ax = plot_display(fig, ax, dat2)
+        
+        #go through graph data
+        for i,plot in enumerate(data["graphs"]):
+            if isinstance(axes[0], np.ndarray):
+                column_num = len(axes[0])
+                column = i % column_num
+                row = i // column_num
+
+                fig, axes[row][column] = plot_display(fig, axes[row][column], plot)
+                
+
+            else:
+                fig, axes[i] = plot_display(fig, axes[i], plot)
     else:
         dat2 = data["graphs"][0]
         fig, ax = plot_display(fig, ax, dat2)
