@@ -2,7 +2,8 @@ import tkinter_help as tkh
 
 from gui.generation import * 
 from gui.end import *
-from program.test import *
+from program.test import test
+from program.write import start_write
 
 def program_start(WINDOW, data):
     """Once all the data has be inserted, this is the code that runs off
@@ -20,7 +21,11 @@ def program_start(WINDOW, data):
 
 
     #actual code here. Use info stored in data 
-    test(data)
+    if "selected" in data["fig_show"]:
+        test(data)
+    if "selected" in data["fig_save"]:
+        file = data["file_name"]
+        start_write(file, data)
     
     #set to complete scene
     tkh.destroy(widget_list)

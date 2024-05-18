@@ -126,15 +126,21 @@ def gui_start(WINDOW, data):
 
     #If save and/or show
     #widget_list.append([])
-    if len(data["fig_save"]) > 0:
+    if "selected" in data["fig_save"]:
         check_var = tk.IntVar(WINDOW, value="1") #sets up the button var
     else:
         check_var = tk.IntVar(WINDOW, value="0")
     var1["test2"] = check_var
-    button = ttk.Checkbutton(WINDOW, text="Save Figure", variable=check_var)
+    button = ttk.Checkbutton(WINDOW, text="Save Figure", variable=check_var, command=lambda:update_page(WINDOW, widget_list, data))
     widget_list.append([{"widget":button,"name":"fig_save"}])
 
-    if len(data["fig_show"]) > 0:
+    if "selected" in data["fig_save"]:
+        label = ttk.Label(WINDOW, anchor=tk.CENTER, text="File Name: ")
+        entry = ttk.Entry(WINDOW, text = 'file_name') 
+        widget_list.append([{"widget":label},{"widget":entry,"name":"file_name"}])
+
+
+    if "selected" in data["fig_show"]:
         check_var = tk.IntVar(WINDOW, value="1") #sets up the button var
     else:
         check_var = tk.IntVar(WINDOW, value="0")
