@@ -90,7 +90,6 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
             #see if disc number is there
             disc_number_check = file_name.split("-")
             disc_fail = False
-            disc_index = -1
             
             if len(disc_number_check) > 1:
                 song_number = disc_number_check[1].split(" ")[0]
@@ -99,7 +98,6 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
                     song_data["discnumber"] = int(disc_number)
                     song_data["totaldiscs"] = 2  
                     song_data["tracknumber"] = int(song_number)
-                    disc_index = disc_number
                 else:
                     disc_fail = True
             else:
@@ -154,10 +152,10 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
             
             song_title = str(song_data["title"]).replace("<","_").replace(">","_").replace(":","_").replace("\"","_").replace("/","_").replace("\\","_").replace("|","_").replace("?","_").replace("*","_")
             
-            if disc_index == -1:
+            if str(song_data["totaldiscs"]) == "1":
                 file_path_list[-1] = f'{song_number_str} {song_title}.{file_ending}'
             else:
-                disc_index_str = str(disc_index)
+                disc_index_str = str(song_data["discnumber"])
                 file_path_list[-1] = f'{disc_index_str}-{song_number_str} {song_title}.{file_ending}'
             
             new_file_path = '\\'.join(file_path_list)
@@ -169,5 +167,5 @@ def program_gen(folder_path, number_type, album_type, artist_type, track_name_ty
 
 if __name__ == "__main__":
     #program_gen(r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\testplay - Copy", "Alphabetical", "Input", "None", "None", "None", "Number + Name", "Test Artist", "Test Album", "")
-    program_gen(r"C:\\Users\\sodiu\\OneDrive\\Desktop\\Bought Music\\!Playlists\\testplay - Copy", "File Name", "Input", "None", "None", "None", "None", "None", (), "", "Rush Chronicles", r"", "")
+    program_gen(r"C:\Users\sodiu\OneDrive\Desktop\Bought Music\Bloc Party\Silent Alarm", "None", "None", "None", "None", "Jpg Path", "None", "None", (), "", "", r"C:\Users\sodiu\OneDrive\Desktop\Bought Music\Bloc Party\Silent Alarm\album.jpg", "")
 #def program_gen(folder_path, number_type, album_type, artist_type, track_name_type, album_art_type, genre_type, file_name_type, disc_type, input_artist, input_album, input_art, input_genre):
