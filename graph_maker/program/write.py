@@ -1,4 +1,4 @@
-import test
+from . import test
 import matplotlib.pyplot as plt
 
 def write_fig(file, data):
